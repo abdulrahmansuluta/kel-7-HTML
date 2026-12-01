@@ -50,9 +50,14 @@ input[type=range]{width:100%;accent-color:var(--coral);height:2em}
 .end{text-align:center}.end .em{font-size:4.5rem}
 #cf{position:fixed;inset:0;pointer-events:none;z-index:30}
 footer{text-align:center;padding:2em 1em 3em;font-weight:700}
+body{padding-bottom:5.5em}.hid{display:none!important}
+#sn{position:fixed;bottom:.8em;left:50%;transform:translateX(-50%);z-index:11;display:flex;align-items:center;gap:.8em;background:var(--ink);color:#fff;border:3px solid #fff;border-radius:99px;padding:.4em .8em;box-shadow:0 4px 0 #0005;white-space:nowrap}
+#sn button:disabled{opacity:.35;cursor:default;transform:none}#sc{font-weight:700;min-width:7.5em;text-align:center}
+@media(max-width:480px){#sn{gap:.3em;padding:.3em .5em;font-size:.9em}#sc{min-width:5.5em}}
+#bar button{padding:.05em .5em;box-shadow:none;border-width:2px;background:#fff}#bar button.off{opacity:.45}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<div id="bar"><b id="hp">❤️❤️❤️</b><b>⚡ <span id="xp">0</span>/100</b><div class="trk"><div id="fill"></div></div><b id="lv">Rookie</b></div>
+<div id="bar"><b id="hp">❤️❤️❤️</b><b>⚡ <span id="xp">0</span>/100</b><div class="trk"><div id="fill"></div></div><b id="lv">Rookie</b><button id="bs" onclick="tgS()" title="Efek suara" aria-label="Efek suara">🔊</button></div>
 
 <header class="hero"><div class="fl" id="fl" aria-hidden="true"></div>
 <div class="wrap" style="position:relative">
@@ -61,13 +66,15 @@ footer{text-align:center;padding:2em 1em 3em;font-weight:700}
 <p>Baca dulu Buku Panduan, lalu lewati 4 pos petualangan di pelabuhan Sulawesi, kumpulkan XP, lalu kalahkan <b>Naga Variabel</b> di akhir perjalanan. Hati-hati, kamu hanya punya 3 ❤️ saat melawan naga!</p>
 <div class="map"><a class="nd" href="#pk" title="Buku Panduan">📖</a><i class="ln"></i><a class="nd" id="n1" href="#l1" title="Pos 1">🏝️</a><i class="ln"></i><a class="nd" id="n2" href="#l2" title="Pos 2">🪙</a><i class="ln"></i><a class="nd" id="n3" href="#l3" title="Pos 3">🚪</a><i class="ln"></i><a class="nd" id="n4" href="#l4" title="Pos 4">⚖️</a><i class="ln"></i><a class="nd" id="n5" href="#l5" title="Boss">🐉</a></div>
 <span class="tag">Disusun oleh Abdul Rahman Suluta & Nabil Rizkitullah Rahim</span>
+<p><button style="font-size:1.3em" onclick="go(1)">🚀 Mulai Petualangan ▶</button></p>
+<p><small>🔊 Suara karakter anime saat menjawab soal bisa diatur lewat tombol di bar atas.</small></p>
 </div></header>
 
 <main class="wrap">
 <section class="m" id="pk"><span class="no">📖 Buku Panduan</span>
 <h2>Rangkuman Materi Aljabar</h2>
-<p>Baca dulu pengertiannya di kotak ungu, lalu lihat contohnya di kotak kuning. Pilih topik di bawah ini.</p>
-<div class="tabs" id="tbk"></div>
+<p>Pilih tingkat kelas, lalu topiknya. Baca pengertian di kotak ungu, lalu lihat contohnya di kotak kuning.</p>
+<div class="tabs" id="lvk"></div><div class="tabs" id="tbk"></div>
 <div class="grid"><div class="cd" id="kd"></div><div class="cd ex" id="ke"></div></div>
 <div class="kes">📝 <b>Kesimpulan:</b> Aljabar memakai huruf sebagai pengganti bilangan. Kenali variabel, koefisien, konstanta, suku, dan operasinya, maka soal aljabar jadi lebih mudah.</div></section>
 
@@ -102,8 +109,16 @@ footer{text-align:center;padding:2em 1em 3em;font-weight:700}
 <h2>Pertarungan Terakhir</h2>
 <p>Jawab benar untuk melukai naga. Jawab salah, kamu kehilangan 1 ❤️. Semua pos tadi diuji di sini!</p>
 <div class="boss"><span class="e">🐉</span><div class="bhp"><i id="bh"></i></div></div><div id="q5"></div></section>
+<section class="m" id="b8"><span class="no">⭐ Bonus • Level Kelas 8</span>
+<h2>Naik ke Kelas 8: Fungsi, Garis, dan SPLDV</h2>
+<p>Sudah membaca tab <b>Kelas 8</b> di Buku Panduan? Uji kemampuanmu di sini. Bonus ini tidak mengubah XP.</p><div id="q7"></div></section>
+
+<section class="m" id="bn"><span class="no">⭐ Bonus • Level Kelas 9</span>
+<h2>Naik ke Kelas 9: Persamaan Kuadrat</h2>
+<p>Sudah membaca tab <b>Kelas 9</b> di Buku Panduan? Uji kemampuanmu di sini. Bonus ini tidak mengubah XP.</p><div id="q6"></div></section>
 </main>
 <footer>Algebra Quest • Dibuat untuk pembelajaran Matematika SMP 🎉</footer>
+<nav id="sn" aria-label="Navigasi slide"><button id="sprev" onclick="go(CUR-1)">◀ Sebelumnya</button><span id="sc"></span><button id="snext" onclick="go(CUR+1)">Berikutnya ▶</button></nav>
 <canvas id="cf"></canvas>
 
 <script>
@@ -121,13 +136,40 @@ const K=[['🔤 Aljabar',`<h3>Apa itu aljabar?</h3><p><b>Aljabar</b> adalah bagi
 ['🧲 Suku Sejenis',`<h3>Suku sejenis</h3><p><b>Suku sejenis</b> adalah suku yang variabel dan pangkatnya sama. Boleh dijumlahkan atau dikurangkan.</p><p><b>Suku tidak sejenis</b> adalah suku yang variabel atau pangkatnya berbeda. Tidak bisa digabung.</p>`,`<h3>Contoh</h3><p>2x dan 5x sejenis, jadi 2x + 5x = <b>7x</b>.</p><p>3x dan 4y tidak sejenis (variabel beda), jadi 3x + 4y tetap <b>3x + 4y</b>.</p>`],
 ['➕ Operasi',`<h3>Operasi hitung bentuk aljabar</h3><p><b>Penjumlahan</b>: jumlahkan suku-suku yang sejenis.</p><p><b>Pengurangan</b>: kurangkan suku-suku yang sejenis.</p><p><b>Perkalian</b>: kalikan angka dan variabel sesuai aturan perkalian.</p><p><b>Pembagian</b>: bagi koefisien dan variabel sesuai aturan pembagian.</p>`,`<h3>Contoh</h3><p>3x + 5x = <b>8x</b></p><p>7x − 2x = <b>5x</b></p><p>2(x + 3) = <b>2x + 6</b></p><p>8x ÷ 2 = <b>4x</b></p>`],
 ['📐 Sifat',`<h3>Sifat-sifat operasi</h3><p><b>Komutatif (pertukaran)</b>: urutan bilangan boleh ditukar tanpa mengubah hasil.</p><p><b>Asosiatif (pengelompokan)</b>: pengelompokan boleh diubah tanpa mengubah hasil.</p><p><b>Distributif (penyebaran)</b>: perkalian disebarkan ke setiap suku di dalam kurung.</p>`,`<h3>Contoh</h3><p>2 + 3 = <b>3 + 2</b></p><p>(2 + 3) + 4 = <b>2 + (3 + 4)</b></p><p>2(x + 3) = <b>2x + 6</b></p>`]];
-function bk(i){$('#tbk').innerHTML=K.map((k,j)=>`<button class="${j==i?'on':''}" onclick="bk(${j})">${k[0]}</button>`).join('');$('#kd').innerHTML=K[i][1];$('#ke').innerHTML=K[i][2]}bk(0);
+const K9=[['🧱 Persamaan Kuadrat',`<h3>Bentuk umum</h3><p><b>Persamaan kuadrat</b> berbentuk <b>ax² + bx + c = 0</b> dengan a ≠ 0.</p><p><span class="t k2">a</span>koefisien x²</p><p><span class="t k2">b</span>koefisien x</p><p><span class="t k3">c</span>konstanta</p>`,`<h3>Contoh</h3><p>x² + 5x + 6 = 0 → a = <b>1</b>, b = <b>5</b>, c = <b>6</b></p><p>2x² − 3x − 5 = 0 → a = <b>2</b>, b = <b>−3</b>, c = <b>−5</b></p><p>x² − 9 = 0 → a = <b>1</b>, b = <b>0</b>, c = <b>−9</b></p>`],
+['✂️ Pemfaktoran',`<h3>Pemfaktoran</h3><p><b>Memfaktorkan</b> berarti mengubah bentuk penjumlahan menjadi bentuk perkalian.</p><p>Untuk <b>x² + bx + c</b>: cari dua bilangan yang <b>jumlahnya b</b> dan <b>hasil kalinya c</b>.</p><p>Selisih dua kuadrat: <b>a² − b² = (a − b)(a + b)</b>.</p>`,`<h3>Contoh</h3><p>6x + 12 = <b>6(x + 2)</b></p><p>x² + 5x + 6: 2 + 3 = 5 dan 2 × 3 = 6, jadi <b>(x + 2)(x + 3)</b></p><p>x² − 9 = <b>(x − 3)(x + 3)</b></p>`],
+['🎯 Akar dengan Faktor',`<h3>Menyelesaikan dengan pemfaktoran</h3><p>Langkahnya: ubah ke bentuk ax² + bx + c = 0, faktorkan, lalu gunakan aturan: jika hasil kali dua faktor sama dengan 0, maka <b>salah satu faktornya 0</b>.</p>`,`<h3>Contoh: x² − 7x + 10 = 0</h3><p>Faktorkan: (x − 2)(x − 5) = 0</p><p>x − 2 = 0 atau x − 5 = 0</p><p>Jadi <b>x = 2 atau x = 5</b>.</p><p>Cek: 2 + 5 = 7 dan 2 × 5 = 10 ✔</p>`],
+['🧮 Rumus ABC',`<h3>Rumus kuadratik</h3><p>Dipakai jika sulit difaktorkan:</p><p><b>x = (−b ± √(b² − 4ac)) ÷ 2a</b></p><p>Diskriminan <b>D = b² − 4ac</b>:<br>D &gt; 0: dua akar berbeda<br>D = 0: satu akar kembar<br>D &lt; 0: tidak ada akar real</p>`,`<h3>Contoh: x² − 4x + 3 = 0</h3><p>a = 1, b = −4, c = 3</p><p>D = (−4)² − 4(1)(3) = 16 − 12 = <b>4</b></p><p>x = (4 ± 2) ÷ 2, jadi <b>x = 3 atau x = 1</b>.</p>`],
+['📈 Fungsi Kuadrat',`<h3>Fungsi kuadrat</h3><p>Bentuknya <b>f(x) = ax² + bx + c</b>, grafiknya berupa <b>parabola</b>.</p><p>Jika a &gt; 0, parabola terbuka ke atas. Jika a &lt; 0, terbuka ke bawah.</p><p>Sumbu simetri: <b>x = −b ÷ 2a</b>.</p>`,`<h3>Contoh: f(x) = x² − 4x + 3</h3><p>a = 1 &gt; 0, jadi terbuka ke atas.</p><p>Sumbu simetri: x = 4 ÷ 2 = <b>2</b></p><p>f(2) = 4 − 8 + 3 = −1, titik puncak <b>(2, −1)</b>.</p>`]];
+K.push(['🏷️ Jenis Bentuk',`<h3>Jenis-jenis bentuk aljabar</h3><p><span class="t k1">Monomial</span>(suku satu): bentuk aljabar yang punya satu suku.</p><p><span class="t k2">Binomial</span>(suku dua): bentuk aljabar yang punya dua suku.</p><p><span class="t k3">Trinomial</span>(suku tiga): bentuk aljabar yang punya tiga suku.</p>`,`<h3>Contoh</h3><p>5x → <b>monomial</b></p><p>3x + 4 → <b>binomial</b></p><p>2x + 3y + 5 → <b>trinomial</b></p>`],
+['⚖️ PLSV',`<h3>Persamaan linear satu variabel</h3><p><b>PLSV</b> adalah kalimat matematika yang punya satu variabel berpangkat tertinggi satu dan memakai tanda sama dengan (=).</p><p>Cara menyelesaikan: pindahkan konstanta ke ruas lain, lalu bagi dengan koefisien.</p>`,`<h3>Contoh: 2x + 4 = 10</h3><p>2x = 10 − 4</p><p>2x = 6</p><p>x = <b>3</b></p><p>Cek: 2(3) + 4 = 10 ✔</p>`],
+['🛒 Penerapan',`<h3>Aljabar dalam kehidupan sehari-hari</h3><p>Aljabar membantu menghitung harga barang, jumlah belanja, usia seseorang, dan keuntungan penjualan.</p>`,`<h3>Contoh</h3><p>Harga satu pensil x rupiah. Beli 5 pensil → <b>5x</b>.</p><p>Harga satu buku Rp5.000. Beli 3 buku: 3 × 5.000 = <b>Rp15.000</b>.</p>`]);
+K9.push(['🔼 Perpangkatan',`<h3>Perpangkatan bentuk aljabar</h3><p><b>Perpangkatan</b> adalah perkalian berulang dari bilangan atau variabel yang sama.</p><p>Di kelas 9, bentuk aljabar mulai memuat pangkat, misalnya 2x² + 3x − 5 (tiga suku).</p>`,`<h3>Contoh</h3><p>x² = <b>x × x</b></p><p>x³ = <b>x × x × x</b></p><p>2x² + 3x − 5 → koefisien 2 dan 3, konstanta −5.</p>`],
+['✖️ Perkalian Suku Dua',`<h3>Perkalian bentuk aljabar</h3><p>Kalikan <b>setiap suku</b> di kurung pertama dengan <b>setiap suku</b> di kurung kedua, lalu gabungkan suku sejenis.</p>`,`<h3>Contoh: (x + 2)(x + 3)</h3><p>= x² + 3x + 2x + 6</p><p>= <b>x² + 5x + 6</b></p><p>Hasil ini bisa dikembalikan lewat pemfaktoran.</p>`],
+['🏗️ Penerapan',`<h3>Penerapan di kelas 9</h3><p>Aljabar dipakai untuk menghitung luas dan ukuran bangun, menentukan keuntungan, dan menyelesaikan masalah yang melibatkan hubungan antarbilangan.</p>`,`<h3>Contoh</h3><p>Persegi panjang berpanjang (x + 3) dan berlebar x punya luas x(x + 3) = <b>x² + 3x</b>.</p>`]);
+const C7=`<h3>Kelas 7: Dasar</h3><p>• Variabel, koefisien, konstanta, suku<br>• Suku sejenis dan tidak sejenis<br>• Operasi hitung dasar<br>• Sifat komutatif, asosiatif, distributif<br>• Persamaan linear satu variabel<br>• Contoh: 3x + 5x = 8x</p>`;
+const C8=`<h3>Kelas 8: Menengah</h3><p>• Fungsi linear f(x) = ax + b<br>• Garis lurus y = mx + c dan gradien<br>• SPLDV: eliminasi dan substitusi<br>• Contoh: x + y = 5 dan x − y = 1</p>`;
+const C9=`<h3>Kelas 9: Lanjutan</h3><p>• Bentuk aljabar berpangkat, misalnya 2x² + 3x − 5<br>• Perpangkatan dan perkalian dua suku<br>• Pemfaktoran x² + 5x + 6<br>• Persamaan kuadrat dan fungsi kuadrat<br>• Contoh: (x + 2)(x + 3) = x² + 5x + 6</p>`;
+const KB=[['7 vs 8',C7,C8+'<p class="hint">Dari satu variabel ke hubungan dua variabel.</p>'],['8 vs 9',C8,C9+'<p class="hint">Dari pangkat satu ke pangkat dua.</p>'],['7 vs 9',C7,C9+'<p class="hint">Kelas 7 membangun fondasi, kelas 9 memakainya pada bentuk berpangkat dua.</p>']].map(a=>['⚖️ Kelas '+a[0],a[1],a[2]]);
+const K8=[['🔁 Fungsi',`<h3>Fungsi linear</h3><p><b>Fungsi</b> adalah aturan yang memasangkan setiap nilai x dengan tepat satu nilai f(x).</p><p>Fungsi linear berbentuk <b>f(x) = ax + b</b>. Untuk mencari nilainya, ganti x dengan bilangan yang diberikan.</p>`,`<h3>Contoh: f(x) = 3x − 2</h3><p>f(4) = 3(4) − 2 = <b>10</b></p><p>f(0) = 3(0) − 2 = <b>−2</b></p>`],
+['📏 Garis Lurus',`<h3>Persamaan garis lurus</h3><p>Bentuk umumnya <b>y = mx + c</b>.</p><p><span class="t k2">m</span>gradien (kemiringan garis)</p><p><span class="t k3">c</span>titik potong dengan sumbu y</p><p>Gradien dua titik: <b>m = (y₂ − y₁) ÷ (x₂ − x₁)</b>.</p>`,`<h3>Contoh: y = 2x + 1</h3><p>Gradien m = <b>2</b>, memotong sumbu y di <b>1</b>.</p><p>Jika x = 3, maka y = 2(3) + 1 = <b>7</b>.</p><p>Titik (1, 3) dan (3, 7): m = (7 − 3) ÷ (3 − 1) = <b>2</b> ✔</p>`],
+['🔗 SPLDV',`<h3>Sistem persamaan linear dua variabel</h3><p><b>SPLDV</b> adalah dua persamaan linear yang punya dua variabel yang sama. Penyelesaiannya adalah pasangan (x, y) yang memenuhi keduanya.</p><p>Metode: <b>eliminasi</b> (menghilangkan satu variabel) dan <b>substitusi</b> (mengganti variabel).</p>`,`<h3>Contoh: x + y = 5 dan x − y = 1</h3><p>Eliminasi: jumlahkan kedua persamaan, 2x = 6, jadi <b>x = 3</b>.</p><p>Substitusi ke x + y = 5: 3 + y = 5, jadi <b>y = 2</b>.</p><p>Cek: 3 − 2 = 1 ✔</p>`],
+['🛒 Penerapan',`<h3>Penerapan SPLDV</h3><p>Ubah cerita menjadi dua persamaan, lalu selesaikan dengan eliminasi atau substitusi.</p>`,`<h3>Contoh</h3><p>2 pensil + 1 buku = Rp11.000<br>1 pensil + 1 buku = Rp8.000</p><p>Kurangkan: 1 pensil = <b>Rp3.000</b>, jadi 1 buku = <b>Rp5.000</b>.</p><p>Cek: 2(3.000) + 5.000 = 11.000 ✔</p>`]];
+let LVL=7;
+function lv(n){LVL=n;bk(0)}
+function bk(i){const A=LVL==7?K:LVL==8?K8:LVL==9?K9:KB;$('#lvk').innerHTML=`<button class="${LVL==7?'on':''}" onclick="lv(7)">Kelas 7 • Dasar</button><button class="${LVL==8?'on':''}" onclick="lv(8)">Kelas 8 • Menengah</button><button class="${LVL==9?'on':''}" onclick="lv(9)">Kelas 9 • Lanjutan</button><button class="${LVL==0?'on':''}" onclick="lv(0)">Beda Kelas</button>`;$('#tbk').innerHTML=A.map((k,j)=>`<button class="${j==i?'on':''}" onclick="bk(${j})">${k[0]}</button>`).join('');$('#kd').innerHTML=A[i][1];$('#ke').innerHTML=A[i][2]}bk(0);
+/* suara karakter anime (hanya saat menjawab soal) */
+let SFX=1;
+const VO={ok:{ja:'やったー！すごーい！',id:'Yey, kamu benar!'},no:{ja:'がんばって！もういっかい！',id:'Ayo coba lagi!'}};
+function voice(ok){if(!SFX||!window.speechSynthesis)return;try{speechSynthesis.cancel();const vs=speechSynthesis.getVoices(),ja=vs.find(x=>/^ja/i.test(x.lang)),lg=ja?'ja':'id',u=new SpeechSynthesisUtterance(VO[ok?'ok':'no'][lg]);u.lang=ja?'ja-JP':'id-ID';const pool=vs.filter(x=>x.lang&&x.lang.toLowerCase().startsWith(lg)),v=pool.find(x=>/female|google|kyoko|o-ren|nanami|haruka|perempuan|damayanti/i.test(x.name))||pool[0];if(v)u.voice=v;u.rate=1.15;u.pitch=2;speechSynthesis.speak(u)}catch(e){}}
+if(window.speechSynthesis)speechSynthesis.getVoices();
+function tgS(){SFX^=1;$('#bs').textContent=SFX?'🔊':'🔇';$('#bs').classList.toggle('off',!SFX)}
 /* mesin soal */
 function Qz(id,list,o={}){const el=$('#'+id);let i=0,lk=0;const nx=()=>{if(i>=list.length){o.done&&o.done();return}const q=list[i];lk=0;
 el.innerHTML=`<p>Tantangan ${i+1} dari ${list.length}</p><p class="q">${q.q}</p><div class="opts">${q.o.map((x,j)=>`<button data-j="${j}">${x}</button>`).join('')}</div><div class="fb"></div>`;
 el.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{if(lk||b.disabled)return;const j=+b.dataset.j,f=el.querySelector('.fb');
-if(j==q.a){lk=1;b.classList.add('ok');o.ok&&o.ok();f.innerHTML=`✅ Tepat! ${q.e} <button class="nx">Lanjut ▶</button>`;f.querySelector('.nx').onclick=()=>{i++;nx()}}
-else{b.classList.add('bad');b.disabled=true;f.textContent=o.hp?'❌ Salah! Kamu kehilangan 1 ❤️':'❌ Belum tepat, coba pilihan lain.';o.no&&o.no(f)}})};
+if(j==q.a){lk=1;voice(1);b.classList.add('ok');o.ok&&o.ok();f.innerHTML=`✅ Yatta! Kamu benar! ${q.e} <button class="nx">Lanjut ▶</button>`;f.querySelector('.nx').onclick=()=>{i++;nx()}}
+else{voice(0);b.classList.add('bad');b.disabled=true;f.textContent=o.hp?'❌ Ganbatte! Kamu kehilangan 1 ❤️':'❌ Ganbatte! Ayo coba lagi.';o.no&&o.no(f)}})};
 nx();return{reset(){i=0;nx()}}}
 const ok=(id,t)=>()=>{$('#'+id).innerHTML=`<p class="q">🎉 ${t}</p>`;award(15,id)};
 /* Pos 1 */
@@ -150,5 +192,15 @@ let hp=6;const bar=()=>$('#bh').style.width=hp/6*100+'%';
 const boss=Qz('q5',[{q:'Nilai 4n − 3 jika n = 6 adalah…',o:['18','21','24','27'],a:1,e:'4(6) − 3 = 21.'},{q:'(5a + 3) + (2a − 7) = …',o:['7a − 4','7a + 10','3a − 4','7a² − 4'],a:0,e:'7a dan 3 − 7 = −4.'},{q:'(8m − 2) − (3m − 5) = …',o:['5m − 7','5m + 3','11m − 7','5m − 3'],a:1,e:'8m − 3m = 5m dan −2 + 5 = 3.'},{q:'5(2x − 3) = …',o:['10x − 3','7x − 15','10x − 15','10x + 15'],a:2,e:'5 × 2x = 10x dan 5 × (−3) = −15.'},{q:'Penyelesaian 3x + 7 = 25 adalah…',o:['x = 4','x = 6','x = 8','x = 9'],a:1,e:'3x = 18, jadi x = 6.'},{q:'Ayah membeli 3 tiket pinisi seharga t ribu per tiket, ditambah biaya admin 5 ribu, total 80 ribu. Persamaannya…',o:['3t + 5 = 80','3 + 5t = 80','t + 8 = 80','3t − 5 = 80'],a:0,e:'3 tiket = 3t, ditambah 5 ribu admin: 3t + 5 = 80.'}],
 {hp:1,ok(){hp--;bar();burst(20)},no(f){H--;hearts();if(H<=0){$('#q5').innerHTML='<div class="end"><div class="em">💥</div><h2>Hati kamu habis!</h2><p>Jangan menyerah, pelajari lagi pos-pos tadi lalu coba lagi.</p><button id="rt">⚔️ Lawan lagi</button></div>';$('#rt').onclick=()=>{H=3;hp=6;hearts();bar();boss.reset()}}},
 done(){const r=H==3?'Legenda Aljabar!':H==2?'Ksatria Aljabar!':'Penakluk dengan susah payah!';$('#q5').innerHTML=`<div class="end"><div class="em">🏆</div><h2>Naga Variabel kalah!</h2><p>${r} Sisa nyawa: <b>${H}</b> dari 3</p></div>`;burst(220);award(40,'l5')}});
+Qz('q7',[{q:'Jika f(x) = 3x − 2, nilai f(5) adalah…',o:['13','17','15','7'],a:0,e:'f(5) = 3(5) − 2 = 15 − 2 = 13.'},{q:'Gradien garis y = 4x − 3 adalah…',o:['4','−3','3','−4'],a:0,e:'Pada y = mx + c, gradien m adalah koefisien x, yaitu 4.'},{q:'Gradien garis yang melalui (2, 1) dan (4, 7) adalah…',o:['3','2','6','4'],a:0,e:'m = (7 − 1) ÷ (4 − 2) = 6 ÷ 2 = 3.'},{q:'Penyelesaian x + y = 7 dan x − y = 3 adalah…',o:['x = 5, y = 2','x = 4, y = 3','x = 3, y = 4','x = 6, y = 1'],a:0,e:'Jumlahkan: 2x = 10, jadi x = 5. Lalu 5 + y = 7, jadi y = 2.'}],{done(){$('#b8').classList.add('done');$('#q7').innerHTML='<p class="q">🎉 Bonus selesai! Kamu sudah siap naik ke kelas 8.</p>';burst(80)}});
+Qz('q6',[{q:'Faktor dari x² + 7x + 12 adalah…',o:['(x + 3)(x + 4)','(x + 2)(x + 6)','(x + 1)(x + 12)','(x − 3)(x − 4)'],a:0,e:'3 + 4 = 7 dan 3 × 4 = 12.'},{q:'Penyelesaian x² − 5x + 6 = 0 adalah…',o:['x = 2 atau x = 3','x = −2 atau x = −3','x = 1 atau x = 6','x = 5 atau x = 6'],a:0,e:'(x − 2)(x − 3) = 0, jadi x = 2 atau x = 3.'},{q:'Pada 2x² − 3x − 5 = 0, nilai a, b, dan c berturut-turut adalah…',o:['2, −3, −5','2, 3, 5','−3, 2, −5','2, −3, 5'],a:0,e:'a = koefisien x², b = koefisien x, c = konstanta.'},{q:'Diskriminan x² − 4x + 4 = 0 menunjukkan…',o:['dua akar berbeda','satu akar kembar','tidak ada akar real','tiga akar'],a:1,e:'D = (−4)² − 4(1)(4) = 0, jadi satu akar kembar.'}],{done(){$('#bn').classList.add('done');$('#q6').innerHTML='<p class="q">🎉 Bonus selesai! Kamu sudah siap naik ke kelas 9.</p>';burst(80)}});
+/* Mode slide */
+const SL=[$('header.hero'),...document.querySelectorAll('main section.m')];let CUR=0;
+function go(i){CUR=Math.max(0,Math.min(SL.length-1,i));SL.forEach((e,j)=>e.classList.toggle('hid',j!=CUR));$('#sc').textContent=`Slide ${CUR+1} dari ${SL.length}`;$('#sprev').disabled=CUR==0;$('#snext').disabled=CUR==SL.length-1;scrollTo(0,0)}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();const t=document.querySelector(a.getAttribute('href')),i=SL.findIndex(x=>x==t||x.contains(t));if(i>=0)go(i)});
+addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;if(e.key=='ArrowRight')go(CUR+1);if(e.key=='ArrowLeft')go(CUR-1)});
+let tx=0,ty=0;addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+addEventListener('touchend',e=>{if(e.target.closest('input'))return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>70&&Math.abs(dy)<50)go(CUR+(dx<0?1:-1))},{passive:true});
+go(0);
 bar();
 </script></body></html>
