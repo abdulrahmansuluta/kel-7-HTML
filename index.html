@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Algebra Quest – Petualangan Bentuk Aljabar</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1b1b3a;--sky:#bfe9ff;--sun:#ffd93d;--coral:#ff6b6b;--mint:#3ddc97;--vio:#7c5cff;--sh:5px 5px 0 var(--ink)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:500 clamp(16px,2.2vw,19px)/1.55 "Baloo 2",system-ui,"Segoe UI",sans-serif;color:var(--ink);background:var(--sky);background-image:radial-gradient(#fff9 2px,transparent 2.5px);background-size:26px 26px}
+button{font:inherit;font-weight:700;color:var(--ink);cursor:pointer;border:3px solid var(--ink);border-radius:14px;background:var(--sun);padding:.35em 1em;box-shadow:3px 3px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+button:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}button:active{transform:translate(3px,3px);box-shadow:0 0 0}
+button:focus-visible,a:focus-visible{outline:4px solid var(--vio);outline-offset:2px}
+#bar{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:.8em;padding:.5em 1em;background:var(--ink);color:#fff}
+#bar b{white-space:nowrap}.trk{flex:1;height:16px;border-radius:9px;background:#ffffff33;overflow:hidden}
+#fill{height:100%;width:0;background:linear-gradient(90deg,var(--sun),var(--mint));transition:width .6s cubic-bezier(.3,1.4,.5,1)}
+.wrap{max-width:980px;margin:auto;padding:0 1em}
+.hero{position:relative;text-align:center;padding:2.2em 0 2em;overflow:hidden}
+.hero h1{font-size:clamp(3.4rem,13vw,7.5rem);line-height:.95;margin:.1em 0;font-weight:800;letter-spacing:-.02em;-webkit-text-stroke:3px var(--ink);color:var(--sun);text-shadow:6px 6px 0 var(--ink),12px 12px 0 var(--vio)}
+.tag{display:inline-block;background:#fff;border:3px solid var(--ink);border-radius:99px;padding:.1em 1em;box-shadow:3px 3px 0 var(--ink);font-weight:700}
+.fl{position:absolute;inset:0;pointer-events:none}.fl span{position:absolute;bottom:-60px;font-weight:800;opacity:.45;animation:up linear infinite}
+@keyframes up{to{transform:translateY(-110vh) rotate(300deg)}}
+.map{display:flex;justify-content:center;align-items:center;gap:.2em;margin:1.2em 0 .4em;flex-wrap:wrap}
+.nd{display:grid;place-items:center;width:3.2em;height:3.2em;border:3px solid var(--ink);border-radius:50%;background:#fff;font-size:1.5em;text-decoration:none;box-shadow:3px 3px 0 var(--ink);position:relative}
+.nd.dn{background:var(--mint)}.nd.dn::after{content:"✔";position:absolute;right:-.3em;top:-.4em;font-size:.6em;background:#fff;border:2px solid var(--ink);border-radius:50%;width:1.4em;height:1.4em;display:grid;place-items:center}
+.ln{width:1.6em;border-top:5px dotted var(--ink)}
+section.m{background:#fff;border:4px solid var(--ink);border-radius:26px;box-shadow:var(--sh);padding:1.2em 1.4em 1.5em;margin:2.2em 0;position:relative}
+.no{position:absolute;top:-1.1em;left:1em;background:var(--vio);color:#fff;border:3px solid var(--ink);border-radius:14px;padding:.05em .9em;font-weight:800;box-shadow:3px 3px 0 var(--ink)}
+.m h2{margin:.5em 0 .2em;font-size:1.7em;line-height:1.15}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2em;align-items:start}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.hint{background:#fff3b0;border:3px dashed var(--ink);border-radius:14px;padding:.5em .9em;margin-top:.8em}
+.lab{background:var(--ink);color:#fff;border-radius:20px;padding:1em;text-align:center}
+.expr{font-size:clamp(1.8rem,6vw,3rem);font-weight:800;margin:.3em 0}.expr span{display:inline-block;background:#fff;color:var(--ink);border-radius:12px;padding:0 .35em;margin:.05em}
+.say{min-height:3.2em;background:#ffffff1f;border-radius:14px;padding:.5em .8em;margin-top:.6em}
+input[type=range]{width:100%;accent-color:var(--coral);height:2em}
+.crowd{font-size:1.6rem;min-height:2.2rem;word-break:break-all}
+.opts{display:grid;gap:.6em;margin:.8em 0}.opts button{text-align:left;font-size:1.1em;background:#fff}
+.opts .ok{background:var(--mint)}.opts .bad{background:var(--coral);color:#fff}
+.q{font-size:1.3em;font-weight:700}.fb{min-height:2.6em;margin:.4em 0}
+.scale{display:flex;align-items:flex-end;justify-content:center;gap:.5em;margin:.4em 0}.pan{background:var(--sun);color:var(--ink);border-radius:0 0 40px 40px;padding:.2em 1em .5em;font-size:1.6rem;font-weight:800;min-width:6.5em;border:3px solid #fff}.fulc{font-size:3rem;line-height:1}
+.boss{display:flex;align-items:center;gap:.8em;background:#ffe3e3;border:3px solid var(--ink);border-radius:18px;padding:.5em 1em;margin:.6em 0}.boss .e{font-size:3.2rem;animation:bob 2s infinite ease-in-out}
+@keyframes bob{50%{transform:translateY(-8px) rotate(5deg)}}
+.bhp{flex:1;height:20px;border:3px solid var(--ink);border-radius:99px;background:#fff;overflow:hidden}.bhp i{display:block;height:100%;width:100%;background:var(--coral);transition:width .5s}
+.shk{animation:sk .35s}@keyframes sk{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.done::after{content:"✔ Selesai";position:absolute;top:-1.1em;right:1em;background:var(--mint);border:3px solid var(--ink);border-radius:14px;padding:.05em .8em;font-weight:800;box-shadow:3px 3px 0 var(--ink)}
+.tabs{display:flex;gap:.4em;flex-wrap:wrap;margin:.4em 0 1em}.tabs .on{background:var(--mint)}
+.cd{border:3px solid var(--ink);border-radius:18px;padding:.6em 1.1em;background:#efeaff}.cd.ex{background:#fff6c9}.cd h3{margin:.2em 0}
+.cd p{margin:.5em 0}.cd .t{display:inline-block;border:2px solid var(--ink);border-radius:9px;padding:0 .5em;font-weight:800;margin-right:.3em}
+.k1{background:var(--coral);color:#fff}.k2{background:var(--sun)}.k3{background:var(--mint)}.k4{background:var(--vio);color:#fff}
+.kes{margin-top:1em;background:var(--ink);color:#fff;border-radius:16px;padding:.6em 1.1em}
+.end{text-align:center}.end .em{font-size:4.5rem}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:30}
+footer{text-align:center;padding:2em 1em 3em;font-weight:700}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="bar"><b id="hp">❤️❤️❤️</b><b>⚡ <span id="xp">0</span>/100</b><div class="trk"><div id="fill"></div></div><b id="lv">Rookie</b></div>
+
+<header class="hero"><div class="fl" id="fl" aria-hidden="true"></div>
+<div class="wrap" style="position:relative">
+<span class="tag">⚔️ Petualangan Matematika SMP Kelas VII • Bentuk Aljabar</span>
+<h1>Algebra<br>Quest!</h1>
+<p>Baca dulu Buku Panduan, lalu lewati 4 pos petualangan di pelabuhan Sulawesi, kumpulkan XP, lalu kalahkan <b>Naga Variabel</b> di akhir perjalanan. Hati-hati, kamu hanya punya 3 ❤️ saat melawan naga!</p>
+<div class="map"><a class="nd" href="#pk" title="Buku Panduan">📖</a><i class="ln"></i><a class="nd" id="n1" href="#l1" title="Pos 1">🏝️</a><i class="ln"></i><a class="nd" id="n2" href="#l2" title="Pos 2">🪙</a><i class="ln"></i><a class="nd" id="n3" href="#l3" title="Pos 3">🚪</a><i class="ln"></i><a class="nd" id="n4" href="#l4" title="Pos 4">⚖️</a><i class="ln"></i><a class="nd" id="n5" href="#l5" title="Boss">🐉</a></div>
+<span class="tag">Disusun oleh Abdul Rahman Suluta & Nabil Rizkitullah Rahim</span>
+</div></header>
+
+<main class="wrap">
+<section class="m" id="pk"><span class="no">📖 Buku Panduan</span>
+<h2>Rangkuman Materi Aljabar</h2>
+<p>Baca dulu pengertiannya di kotak ungu, lalu lihat contohnya di kotak kuning. Pilih topik di bawah ini.</p>
+<div class="tabs" id="tbk"></div>
+<div class="grid"><div class="cd" id="kd"></div><div class="cd ex" id="ke"></div></div>
+<div class="kes">📝 <b>Kesimpulan:</b> Aljabar memakai huruf sebagai pengganti bilangan. Kenali variabel, koefisien, konstanta, suku, dan operasinya, maka soal aljabar jadi lebih mudah.</div></section>
+
+<section class="m" id="l1"><span class="no">Pos 1 • Pelabuhan</span>
+<h2>Substitusi: Mengganti Huruf dengan Bilangan</h2>
+<div class="grid"><div>
+<p><b>Substitusi</b> berarti mengganti variabel dengan bilangan tertentu, lalu menghitung hasilnya. Dengan begitu kita bisa tahu nilai suatu bentuk aljabar.</p>
+<p class="hint">💡 Biaya naik perahu pinisi: <b>20p + 15</b> ribu rupiah, dengan p = banyak penumpang. Geser untuk mencoba!</p></div>
+<div class="lab"><b>⛵ Kalkulator Pelabuhan</b>
+<label>Penumpang p = <b id="pv">3</b></label><input type="range" id="sl" min="0" max="10" value="3" aria-label="Banyak penumpang">
+<div class="crowd" id="cr">🧍🧍🧍</div><div class="say" id="s1">20(3) + 15 = <b>75</b> ribu</div></div></div>
+<div id="q1" style="margin-top:1em"></div></section>
+
+<section class="m" id="l2"><span class="no">Pos 2 • Tambang Koin</span>
+<h2>Menjumlah & Mengurang Bentuk Aljabar</h2>
+<p>Gabungkan hanya <b>suku sejenis</b>. Saat mengurangi, tanda minus di depan kurung <b>membalik tanda</b> setiap suku di dalamnya.</p>
+<p class="hint">Contoh: (4a + 3) − (a + 1) = 4a + 3 − a − 1 = <b>3a + 2</b></p><div id="q2"></div></section>
+
+<section class="m" id="l3"><span class="no">Pos 3 • Gerbang Kurung</span>
+<h2>Sifat Distributif: Membuka Kurung</h2>
+<div class="grid"><div><p>Angka di luar kurung mengalikan <b>setiap suku</b> di dalamnya:</p><p class="expr" style="font-size:1.8rem">a(b + c) = ab + ac</p><p class="hint">Hati-hati dengan tanda minus: minus × minus = plus.</p></div>
+<div class="lab"><b>🚪 Buka gerbangnya langkah demi langkah</b><div class="expr" id="d3"></div><button id="db" onclick="step3()">Kalikan ➜</button><div class="say" id="s3">Tekan tombol untuk membuka kurung.</div></div></div>
+<div id="q3" style="margin-top:1em"></div></section>
+
+<section class="m" id="l4"><span class="no">Pos 4 • Timbangan</span>
+<h2>Persamaan Linear Satu Variabel</h2>
+<div class="grid"><div><p>Persamaan itu seperti <b>timbangan seimbang</b>. Apa pun yang kamu lakukan di satu sisi, lakukan juga di sisi lain: tambah, kurang, kali, atau bagi dengan bilangan yang sama.</p><p class="hint">Tujuannya membuat <b>x sendirian</b> di satu sisi.</p></div>
+<div class="lab"><b>⚖️ Selesaikan 2x + 3 = 11</b><div class="scale"><div class="pan" id="pl"></div><div class="fulc">⚖️</div><div class="pan" id="pr"></div></div><button id="eb" onclick="step4()"></button><div class="say" id="s4"></div></div></div>
+<div id="q4" style="margin-top:1em"></div></section>
+
+<section class="m" id="l5"><span class="no">Boss • Naga Variabel</span>
+<h2>Pertarungan Terakhir</h2>
+<p>Jawab benar untuk melukai naga. Jawab salah, kamu kehilangan 1 ❤️. Semua pos tadi diuji di sini!</p>
+<div class="boss"><span class="e">🐉</span><div class="bhp"><i id="bh"></i></div></div><div id="q5"></div></section>
+</main>
+<footer>Algebra Quest • Dibuat untuk pembelajaran Matematika SMP 🎉</footer>
+<canvas id="cf"></canvas>
+
+<script>
+const $=s=>document.querySelector(s);let XP=0,H=3;const done={};
+const LV=[[0,'Rookie'],[30,'Petualang'],[60,'Ksatria'],[90,'Legenda']];
+function award(n,k){if(k){if(done[k])return;done[k]=1;$('#'+k).classList.add('done');$('#n'+k[1]).classList.add('dn')}XP=Math.min(100,XP+n);$('#xp').textContent=XP;$('#fill').style.width=XP+'%';$('#lv').textContent=LV.filter(l=>XP>=l[0]).pop()[1];burst(40)}
+function hearts(){$('#hp').textContent='❤️'.repeat(H)+'🖤'.repeat(3-H)}
+const cv=$('#cf'),cx=cv.getContext('2d');let P=[];
+function burst(n){cv.width=innerWidth;cv.height=innerHeight;for(let i=0;i<n;i++)P.push({x:innerWidth/2,y:innerHeight/3,vx:(Math.random()-.5)*14,vy:-Math.random()*12-3,c:['#ffd93d','#ff6b6b','#3ddc97','#7c5cff'][i%4],l:80});if(P.length==n)lp()}
+function lp(){cx.clearRect(0,0,cv.width,cv.height);P=P.filter(p=>p.l-->0);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.3;cx.fillStyle=p.c;cx.fillRect(p.x,p.y,9,9)});if(P.length)requestAnimationFrame(lp)}
+$('#fl').innerHTML=['2x','a+b','=','−','3(y)','π','×','n²','7','⛵','🐉','⚔️'].map((t,i)=>`<span style="left:${Math.random()*95}%;font-size:${30+Math.random()*45}px;animation-duration:${12+Math.random()*14}s;animation-delay:-${Math.random()*20}s;color:${['#7c5cff','#ff6b6b','#1b1b3a'][i%3]}">${t}</span>`).join('');
+/* Buku Panduan */
+const K=[['🔤 Aljabar',`<h3>Apa itu aljabar?</h3><p><b>Aljabar</b> adalah bagian dari matematika yang menggunakan huruf untuk mewakili bilangan yang belum diketahui.</p><p>Huruf yang biasa dipakai: x, y, a, dan b.</p>`,`<h3>Contoh</h3><p>Andi punya beberapa apel, kita tulis <b>x</b>. Ia membeli 3 apel lagi, jadi jumlah apelnya <b>x + 3</b>.</p><p>Harga sebuah buku x rupiah. Beli 3 buku, bayarnya <b>3x</b>. Jika x = 5.000, maka 3 × 5.000 = <b>15.000</b>.</p>`],
+['🧩 Unsur',`<h3>Unsur-unsur aljabar</h3><p><span class="t k1">Variabel</span>huruf pengganti bilangan yang belum diketahui.</p><p><span class="t k2">Koefisien</span>angka di depan variabel (angka yang mengalikan variabel).</p><p><span class="t k3">Konstanta</span>bilangan yang berdiri sendiri, tanpa huruf.</p><p><span class="t k4">Suku</span>bagian bentuk aljabar yang dipisahkan tanda + atau −.</p>`,`<h3>Contoh: 5x + 3y − 7</h3><p>Variabel: <b>x</b> dan <b>y</b><br>Koefisien: <b>5</b> dan <b>3</b><br>Konstanta: <b>−7</b><br>Suku: <b>5x, 3y, −7</b> (3 suku)</p><p>7y + 5 → koefisien 7, variabel y, konstanta 5.<br>4a − 8 → koefisien 4, variabel a, konstanta −8.</p>`],
+['🧲 Suku Sejenis',`<h3>Suku sejenis</h3><p><b>Suku sejenis</b> adalah suku yang variabel dan pangkatnya sama. Boleh dijumlahkan atau dikurangkan.</p><p><b>Suku tidak sejenis</b> adalah suku yang variabel atau pangkatnya berbeda. Tidak bisa digabung.</p>`,`<h3>Contoh</h3><p>2x dan 5x sejenis, jadi 2x + 5x = <b>7x</b>.</p><p>3x dan 4y tidak sejenis (variabel beda), jadi 3x + 4y tetap <b>3x + 4y</b>.</p>`],
+['➕ Operasi',`<h3>Operasi hitung bentuk aljabar</h3><p><b>Penjumlahan</b>: jumlahkan suku-suku yang sejenis.</p><p><b>Pengurangan</b>: kurangkan suku-suku yang sejenis.</p><p><b>Perkalian</b>: kalikan angka dan variabel sesuai aturan perkalian.</p><p><b>Pembagian</b>: bagi koefisien dan variabel sesuai aturan pembagian.</p>`,`<h3>Contoh</h3><p>3x + 5x = <b>8x</b></p><p>7x − 2x = <b>5x</b></p><p>2(x + 3) = <b>2x + 6</b></p><p>8x ÷ 2 = <b>4x</b></p>`],
+['📐 Sifat',`<h3>Sifat-sifat operasi</h3><p><b>Komutatif (pertukaran)</b>: urutan bilangan boleh ditukar tanpa mengubah hasil.</p><p><b>Asosiatif (pengelompokan)</b>: pengelompokan boleh diubah tanpa mengubah hasil.</p><p><b>Distributif (penyebaran)</b>: perkalian disebarkan ke setiap suku di dalam kurung.</p>`,`<h3>Contoh</h3><p>2 + 3 = <b>3 + 2</b></p><p>(2 + 3) + 4 = <b>2 + (3 + 4)</b></p><p>2(x + 3) = <b>2x + 6</b></p>`]];
+function bk(i){$('#tbk').innerHTML=K.map((k,j)=>`<button class="${j==i?'on':''}" onclick="bk(${j})">${k[0]}</button>`).join('');$('#kd').innerHTML=K[i][1];$('#ke').innerHTML=K[i][2]}bk(0);
+/* mesin soal */
+function Qz(id,list,o={}){const el=$('#'+id);let i=0,lk=0;const nx=()=>{if(i>=list.length){o.done&&o.done();return}const q=list[i];lk=0;
+el.innerHTML=`<p>Tantangan ${i+1} dari ${list.length}</p><p class="q">${q.q}</p><div class="opts">${q.o.map((x,j)=>`<button data-j="${j}">${x}</button>`).join('')}</div><div class="fb"></div>`;
+el.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{if(lk||b.disabled)return;const j=+b.dataset.j,f=el.querySelector('.fb');
+if(j==q.a){lk=1;b.classList.add('ok');o.ok&&o.ok();f.innerHTML=`✅ Tepat! ${q.e} <button class="nx">Lanjut ▶</button>`;f.querySelector('.nx').onclick=()=>{i++;nx()}}
+else{b.classList.add('bad');b.disabled=true;f.textContent=o.hp?'❌ Salah! Kamu kehilangan 1 ❤️':'❌ Belum tepat, coba pilihan lain.';o.no&&o.no(f)}})};
+nx();return{reset(){i=0;nx()}}}
+const ok=(id,t)=>()=>{$('#'+id).innerHTML=`<p class="q">🎉 ${t}</p>`;award(15,id)};
+/* Pos 1 */
+function u1(){const p=+$('#sl').value;$('#pv').textContent=p;$('#cr').textContent='🧍'.repeat(p)||'(belum ada)';$('#s1').innerHTML=`20(${p}) + 15 = <b>${20*p+15}</b> ribu`}$('#sl').oninput=u1;
+Qz('q1',[{q:'Nilai 3a − 4 jika a = 5 adalah…',o:['11','19','15','−1'],a:0,e:'3(5) − 4 = 15 − 4 = 11.'},{q:'Biaya pinisi 20p + 15 ribu. Untuk 7 penumpang, biayanya… ribu',o:['155','35','140','45'],a:0,e:'20(7) + 15 = 140 + 15 = 155.'}],{done:ok('l1','Pos 1 selesai! Substitusi sudah kamu kuasai.')});
+/* Pos 2 */
+Qz('q2',[{q:'(3a + 2b) + (4a − b) = …',o:['7a + b','7a + 3b','7ab','12a + 2b'],a:0,e:'3a + 4a = 7a dan 2b − b = b.'},{q:'(5x + 7) − (2x + 3) = …',o:['3x + 10','3x + 4','7x + 4','3x − 4'],a:1,e:'5x − 2x = 3x dan 7 − 3 = 4.'},{q:'(6p − 4) − (p − 9) = …',o:['5p − 13','5p + 5','5p − 5','7p − 13'],a:1,e:'Minus membalik tanda: −p + 9. Jadi −4 + 9 = 5.'}],{done:ok('l2','Pos 2 selesai! Koin berhasil digabung.')});
+/* Pos 3 */
+let s3=0;const D=['3( x + 4 )','3x + 3(4)','3x + 12'],DT=['Tekan tombol untuk membuka kurung.','Angka 3 mengalikan suku pertama: 3 × x = 3x.','3 × 4 = 12. Hasil akhir: <b>3x + 12</b>'];
+function r3(){$('#d3').innerHTML=`<span>${D[s3]}</span>`;$('#s3').innerHTML=DT[s3];$('#db').textContent=s3<2?'Kalikan ➜':'↺ Ulangi'}
+function step3(){s3=(s3+1)%3;if(s3==0)r3();else{r3();burst(10)}}r3();
+Qz('q3',[{q:'2(3y − 5) = …',o:['6y − 5','6y − 10','5y − 10','6y + 10'],a:1,e:'2 × 3y = 6y dan 2 × (−5) = −10.'},{q:'4(2m + 1) = …',o:['8m + 1','6m + 4','8m + 4','8m + 5'],a:2,e:'4 mengalikan kedua suku: 8m + 4.'},{q:'−2(x − 6) = …',o:['−2x − 12','−2x + 12','2x − 12','−2x − 6'],a:1,e:'(−2) × (−6) = +12.'}],{done:ok('l3','Pos 3 selesai! Gerbang kurung terbuka.')});
+/* Pos 4 */
+let s4=0;const L=['2x + 3','2x','x','2(4) + 3'],R=['11','8','4','11 ✅'],BT=['➖ Kurangi 3 di kedua ruas','➗ Bagi 2 di kedua ruas','🔍 Periksa jawaban','↺ Ulangi'],TX=['Kedua pan seimbang. Ayo sisakan 2x.','Kurang 3 di kedua sisi: 2x = 8. Timbangan tetap seimbang.','Bagi 2 di kedua sisi: <b>x = 4</b>.','Cek: 2(4) + 3 = 11, sama dengan ruas kanan. Benar!'];
+function r4(){$('#pl').textContent=L[s4];$('#pr').textContent=R[s4];$('#eb').textContent=BT[s4];$('#s4').innerHTML=TX[s4]}
+function step4(){s4=(s4+1)%4;r4()}r4();
+Qz('q4',[{q:'Penyelesaian 3x − 5 = 16 adalah…',o:['x = 7','x = 11','x = 3','x = 21'],a:0,e:'Tambah 5: 3x = 21. Bagi 3: x = 7.'},{q:'Penyelesaian 5p + 4 = 29 adalah…',o:['p = 5','p = 7','p = 4','p = 25'],a:0,e:'Kurang 4: 5p = 25. Bagi 5: p = 5.'}],{done:ok('l4','Pos 4 selesai! Timbangan seimbang.')});
+/* Boss */
+let hp=6;const bar=()=>$('#bh').style.width=hp/6*100+'%';
+const boss=Qz('q5',[{q:'Nilai 4n − 3 jika n = 6 adalah…',o:['18','21','24','27'],a:1,e:'4(6) − 3 = 21.'},{q:'(5a + 3) + (2a − 7) = …',o:['7a − 4','7a + 10','3a − 4','7a² − 4'],a:0,e:'7a dan 3 − 7 = −4.'},{q:'(8m − 2) − (3m − 5) = …',o:['5m − 7','5m + 3','11m − 7','5m − 3'],a:1,e:'8m − 3m = 5m dan −2 + 5 = 3.'},{q:'5(2x − 3) = …',o:['10x − 3','7x − 15','10x − 15','10x + 15'],a:2,e:'5 × 2x = 10x dan 5 × (−3) = −15.'},{q:'Penyelesaian 3x + 7 = 25 adalah…',o:['x = 4','x = 6','x = 8','x = 9'],a:1,e:'3x = 18, jadi x = 6.'},{q:'Ayah membeli 3 tiket pinisi seharga t ribu per tiket, ditambah biaya admin 5 ribu, total 80 ribu. Persamaannya…',o:['3t + 5 = 80','3 + 5t = 80','t + 8 = 80','3t − 5 = 80'],a:0,e:'3 tiket = 3t, ditambah 5 ribu admin: 3t + 5 = 80.'}],
+{hp:1,ok(){hp--;bar();burst(20)},no(f){H--;hearts();if(H<=0){$('#q5').innerHTML='<div class="end"><div class="em">💥</div><h2>Hati kamu habis!</h2><p>Jangan menyerah, pelajari lagi pos-pos tadi lalu coba lagi.</p><button id="rt">⚔️ Lawan lagi</button></div>';$('#rt').onclick=()=>{H=3;hp=6;hearts();bar();boss.reset()}}},
+done(){const r=H==3?'Legenda Aljabar!':H==2?'Ksatria Aljabar!':'Penakluk dengan susah payah!';$('#q5').innerHTML=`<div class="end"><div class="em">🏆</div><h2>Naga Variabel kalah!</h2><p>${r} Sisa nyawa: <b>${H}</b> dari 3</p></div>`;burst(220);award(40,'l5')}});
+bar();
+</script></body></html>
